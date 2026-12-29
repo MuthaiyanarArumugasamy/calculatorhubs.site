@@ -137,12 +137,7 @@ if (newsletterForm) {
 const darkButton = floatingButton("darkMode", "🌙", "left", "#111827");
 darkButton.setAttribute("aria-label", "Toggle dark mode");
 function setDark(dark) {
-    document.body.style.background = dark ? "#111827" : "";
-    document.body.style.color = dark ? "#ffffff" : "";
-    animatedElements.forEach(card => {
-        card.style.background = dark ? "#1f2937" : "";
-        card.style.color = dark ? "#ffffff" : "";
-    });
+    document.body.classList.toggle("dark", dark);
     darkButton.textContent = dark ? "☀️" : "🌙";
 }
 let isDark = false;
